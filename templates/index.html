@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>HTMX Language Detector</title>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            text-align: center;
+        }
+
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .result-card {
+            margin-top: 20px;
+            padding: 20px;
+            border: 2px solid #007bff;
+            border-radius: 10px;
+            background: #f0f7ff;
+            text-align: left;
+        }
+
+        .lang-name {
+            font-weight: bold;
+            color: #007bff;
+            font-size: 1.2em;
+        }
+
+        /* Style for the loading indicator */
+        .htmx-indicator {
+            display: none;
+            margin-top: 10px;
+            color: #666;
+            font-style: italic;
+        }
+
+        .htmx-request .htmx-indicator {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🌍 AI Language Detector</h1>
+
+    <form hx-post="/detect" hx-target="#result-container" hx-indicator="#loader">
+        <textarea name="text_input" placeholder="Type here (e.g., സുഖമാണോ?)"></textarea>
+        <br>
+        <button type="submit">Identify Language</button>
+    </form>
+
+    <div id="loader" class="htmx-indicator">🧠 AI is analyzing the language...</div>
+
+    <div id="result-container"></div>
+
+</body>
+
+</html>
